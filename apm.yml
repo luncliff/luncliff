@@ -1,21 +1,38 @@
 #
 # Copilot Plugins
+# - https://github.com/github/awesome-copilot
 # - https://github.com/cathrynlavery/diagram-design
 # - https://github.com/epoko77-ai/im-not-ai
+# Installed but disabled by Copilot: computer-use, browser-use (built-ins).
 #
 
 name: luncliff-workspace
-version: 0.0.0
+version: 0.2651.0
 description: luncliff's GitHub Workspace
 author: luncliff
 
 targets:
 - copilot
+- codex
 # - claude
 dependencies:
   apm:
   - github/awesome-copilot#fb4eb04fcbd30de50052b1155d81167393dfb5aa # 2026-09-15
-  - epoko77-ai/im-not-ai#v2.3.2
+  - epoko77-ai/im-not-ai#v2.3.2 # humanize-korean@im-not-ai
+  - dotnet/skills/plugins/dotnet#39efde2d4369230af3e5f430c8c65d79e5287ea9
+  - DietrichGebert/ponytail#c01848810e995f356b91dfcf5d1d24fa8c5dda67
+  - juliamuiruri4/brainmaxxing#8a8a102ff3ab8736f015764207cdb7e68fcd5ecf
+  - github/awesome-copilot/plugins/cloud-architecture-designer#36e734df45d115f3cd285289dce273af7c2eb861
+  - github/awesome-copilot/plugins/context-engineering#36e734df45d115f3cd285289dce273af7c2eb861
+  - gsemet/copilot-goal-skill/plugins/copilot-goal-skill#17d0452fcb08adc7cc0cdf61a174e7045f3b5586
+  - e2e-inc/e2e/plugins/e2e#710286e31826a0e9ce9b64e943445992c2395fe4
+  - github/awesome-copilot/plugins/frontend-web-dev#36e734df45d115f3cd285289dce273af7c2eb861
+  - github/awesome-copilot/plugins/go-mcp-development#36e734df45d115f3cd285289dce273af7c2eb861
+  - Sentry01/jira-workbench#e1f47f5912e0850e30aae76719ffd0f6de7abcd4
+  - github/awesome-copilot/plugins/openapi-to-application-python-fastapi#36e734df45d115f3cd285289dce273af7c2eb861
+  - github/awesome-copilot/plugins/structured-autonomy#36e734df45d115f3cd285289dce273af7c2eb861
+  - github/awesome-copilot/plugins/technical-spike#36e734df45d115f3cd285289dce273af7c2eb861
+  - kscarfi/ux-grandmaster#1d3ce59b42c784ba1eb0e7afe4c13fd919a9ac57
   - openai/skills/skills/.curated/openai-docs#main
   - openai/skills/skills/.curated/playwright#main
   - openai/skills/skills/.curated/playwright-interactive#main
@@ -36,6 +53,12 @@ dependencies:
     registry: false
     transport: http
     url: https://api.githubcopilot.com/mcp
+  - name: openaiDeveloperDocs
+    registry: false
+    transport: http
+    url: https://developers.openai.com/mcp
+  # Copilot user-local MCP only: github-enterprise, jira, confluence.
+  # Internal endpoints, package registries, and credentials stay in the user configuration.
   - name: memory
     registry: false
     transport: stdio
