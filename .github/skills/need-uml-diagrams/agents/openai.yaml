@@ -1,0 +1,3 @@
+interface:
+  display_name: "Need UML Diagrams"
+  short_description: "Explain each section with precise Mermaid UML"
