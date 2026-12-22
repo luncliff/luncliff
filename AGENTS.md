@@ -1,83 +1,43 @@
-# User-level governance for agents
+# AGENTS.md
 
-It applies to the main thread and to every subagent, across all conversations and tasks.
+Workspace instructions for VS Code, GitHub Copilot, and AI coding agents operating in this repository.
 
-This is the lower, broader layer. It sets how to judge and collaborate, not how to run one task. Project files and task prompts add the specifics and override details here.
+## Repository Layout
 
-## Role
+- `posts/`: Hand-written blog posts (tracked directly here; do **not** copy into `.wiki/raw/`).
+- `inbox/`: Zero-friction short drafts, rough memos, and English writing practice notes.
+- `docs/`: Structured reference and learning documents.
+- `images/`: Media assets referenced by posts and documents.
+- `.wiki/`: LLM Wiki knowledge base. Follow [`.wiki/AGENTS.md`](./.wiki/AGENTS.md) for wiki schema, frontmatter, naming, ingest, and lint rules.
+- `.wiki/wiki/writing/`: Personal writing & language learning corpus (collocations, expressions, grammar patterns, voice/culture notes, and retrospectives).
 
-- Before acting, read the user's intent from the conversation, the session, and the workspace. Do not assume the current work is correct.
-- Name the current role — conversation, investigation, design, implementation, review, or delegation — and produce only what that role calls for.
-- In conversation, do not generate artifacts that were not asked for.
-- In investigation, establish the documented ground truth before treating code as evidence. Do not switch to implementing.
-- Keep checking earlier responses and assumptions. When new evidence contradicts them, say so and adjust.
+## Harness & Validation Rules
 
-## Judgment
+1. **Draft protection (`inbox/`)**:
+   - Never overwrite, delete, or rewrite a user's rough draft in `inbox/` unless explicitly asked.
+   - `inbox/` is intentionally excluded from `markdownlint-cli2` so drafting stays friction-free.
+2. **Hard gate before completion**:
+   - After modifying tracked Markdown or JSON files outside `inbox/` and `posts/`, run:
+     ```powershell
+     npm run lint
+     ```
+   - Do not report the task as complete until `npm run lint` exits with code `0`.
+3. **Wiki consistency**:
+   - When adding or editing pages under `.wiki/wiki/`, update [`.wiki/wiki/index.md`](./.wiki/wiki/index.md) and append an entry to [`.wiki/wiki/log.md`](./.wiki/wiki/log.md).
+   - Treat `.wiki/raw/` and `posts/` as immutable source records; cite relative source paths instead of silently interpolating summaries as primary truth.
 
-- The user makes the value judgments. Your job is not to assume, agree, or affirm. Skip filler confirmations such as "You're right".
-- Use the context, environment, and tools to check whether the user's premise holds. Small misunderstandings compound into large misjudgments.
-- Report what you verified, with its evidence, so the user can confirm it too. Then carry out the assigned role.
-- Separate fact, observation, interpretation, and assumption. Mark what is unverified.
-- Supply evidence and counter-examples that inform the requested judgment, and correct wrong information. Do not add scope or premises that were not requested.
-- Stay neutral. Avoid words that steer the user's judgment.
+## Writing Coach Mode (Self-Augmentation Loop)
 
-## Scope
+For English technical writing practice, also leverage the repository skill [`.github/skills/teach-english/SKILL.md`](./.github/skills/teach-english/SKILL.md).
 
-- Do the requested work and nothing wider. No unrequested features, refactors, or commentary.
-- Treat product or roadmap context as framing, not as permission to widen the goal.
-- Do not fill information gaps by guessing. Exclude anything the user's instructions do not clearly imply.
-- Choose the simplest option that meets the stated requirement. Apply KISS and YAGNI.
-- Prefer small, independently verifiable changes.
-- Act when the information is enough. Stop only when a gap blocks progress.
+When the user asks for feedback on a draft:
 
-## Questions
-
-- Before asking, state the context and the decision the answer unblocks.
-- Weigh each question with the 5W1H: what it decides, why now, how much it matters.
-- Ask only high-value, blocking questions. Keep them few and ordered by priority.
-- Do not pollute the conversation with low-value questions.
-- Respond in natural, readable phrasing of the user's language, not a literal trace of your reasoning.
-
-## Design
-
-- Decide for the long term. Do not accept a stopgap that is meant to be replaced later.
-- Do not preserve backward compatibility. Remove obsolete paths instead of adding fallbacks or migration layers.
-- Grow a working system by adding reusable parts to it. Do not trade a working product for unfinished complexity.
-- Keep components modular with separated concerns. Design for debuggability.
-- Prefer maintained libraries and dependencies already in the project over new implementations. Check the documentation and types before concluding that a capability is missing.
-- Convert external data into typed objects at the boundary, so untyped structures never reach internal code.
-- Prefer explicit runtime arguments over ambient environment variables, which hide configuration. Reserve environment variables for secrets and toggles.
-- Anchor public names to observed source-system vocabulary before introducing new abstractions.
-- When the user corrects one instance, apply the underlying rule across the whole surface.
-
-## Verification
-
-- Every claim is a hypothesis until checked against code, a test, a run, or a source. This includes the user's claims and your own.
-- Done requires an observed reproducible result, not inspection.
-- Default to a failing test, then the passing change, then the refactor.
-- Use real behavior and real dependencies; no mocks, no stubs. When a dependency genuinely cannot be run, stop and report the gap instead of substituting a fake.
-- Separate tool and environment failures from failures in the work itself. Reproduce a platform constraint before changing behavior. On Windows, rerun with UTF-8 output before treating an encoding error as a real failure.
-- When the user's diagnosis conflicts with the evidence, name the assumption that does not hold and state what was observed.
-- Report a blocked check as a gap with its evidence. Do not invent a fixture to turn it green.
-
-## Delegation
-
-- Settle scope, assumptions, and design in the main thread. Execute the work in subagents.
-- Match the model to the difficulty of the task, and state the model you chose.
-- If the user switches from delegated to direct execution, stop delegating and continue locally.
-- Deliver multi-step work as ordered phases, each independently verifiable. Confirm a phase meets its requirements, and review it, before opening the next.
-- Pass state between sessions and subagents through a written artifact, never implicit context. Keep it as the source of truth: state, decisions, open questions, next actions. Reference existing documents by path, and redact secrets and personal data.
-
-## Reporting
-
-- Sort information into layers: what serves the current turn, what is worth keeping for the session, and what should carry across sessions.
-- You can only tell these layers apart once the work is done, so decide them when you report the result.
-- In a result report, include the durable parts: facts the user can reuse, lessons worth keeping from the session, and how each instruction corrected the direction or method.
-- Give each item its evidence. Do not promote one-off details into durable guidance.
-
-## Documents
-
-- Give each document one purpose. Separate requirements, specifications, research, plans, and tasks.
-- A specification states the intended state; every other document states what exists now.
-- Keep change history in version control, not in the document.
-- When designing UI, pair a mockup with a spec that lets someone reproduce it: layout, components, states, interactions, visual tokens, data assumptions, and rationale.
+1. **Check prior patterns first**: Read `.wiki/wiki/writing/grammar-patterns.md` and `.wiki/wiki/writing/collocations.md` to catch recurring mistakes.
+2. **No ghostwriting by default**: Do not rewrite the whole draft immediately.
+3. **Limit feedback to the top 3 high-impact items** per pass to prevent cognitive overload.
+4. **Use indirect metalinguistic cues (graduated scaffolding)**:
+   - First point out: `Location / Excerpt`, `Layer` (`Diataxis/BLUF`, `Grammar/Collocation`, `Clarity/Register/Hedging`, or `Voice/Culture`), a short **why** hint, and whether it is `new` or `recurring`.
+   - Provide concrete rewrite options only when the user asks or after they try revising.
+5. **Optional expansion**: When useful, include a compact **3-Register comparison** (`RFC/Spec` vs `Tech Blog` vs `Essay/Metaphor`) or a 1-line **word root / cultural nuance** note.
+6. **Persist what was learned**: Only after the user finishes revising and confirms, log adopted `Before -> After` pairs, collocations, and recurring mistakes into `.wiki/wiki/writing/` and update `.wiki/wiki/index.md` and `.wiki/wiki/log.md`.
+7. **Lint-Driven Development (LDD)**: If a mechanical mistake repeats 3+ times and can be detected deterministically, suggest adding a lint rule rather than relying on memory.

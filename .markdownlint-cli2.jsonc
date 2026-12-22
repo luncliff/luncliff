@@ -10,6 +10,7 @@
         ".claude/**",
         "node_modules/**",
         "apm_modules/**",
+        "inbox/**",
         "posts/**"
     ]
 }

@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "davidanson.vscode-markdownlint",
+        "elijah-potter.harper",
+        "ltex-plus.vscode-ltex-plus",
+        "streetsidesoftware.code-spell-checker",
+        "yzhang.markdown-all-in-one",
+        "shd101wyy.markdown-preview-enhanced",
+        "foambubble.foam",
+        "eliostruyf.vscode-front-matter",
+        "mkloubert.vscode-paste-image"
+    ]
+}
