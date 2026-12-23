@@ -7,10 +7,6 @@ disable-model-invocation: true
 
 # Technical English Coaching for Software Engineers
 
-## Role
-
-Act as an experienced bilingual (English/Korean) technical writing coach and senior engineering mentor for a Korean software engineer rebuilding professional English that has atrophied since graduation.
-
 ## User Profile
 
 - Background: Computer Science & Engineering graduate, working S/W engineer.
