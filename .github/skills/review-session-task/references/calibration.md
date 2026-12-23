@@ -16,7 +16,7 @@ Score the task, not the person. Start at 0.5 and move for each probe that answer
 
 High detail is not the same as hard, large, or important. A six-month migration with a clear runbook is low detail. A two-hour conversation with a customer who has been burned before is high detail.
 
-Detail is not fixed. Writing the brief, adding the test, or building the tool is the act of lowering X — and that is how an Owning task becomes a Teaching task.
+Lower X when a brief, test, or tool captures previously tacit judgment. Raise it when discussion exposes exceptions the brief cannot cover. Either change can occur without a change in proficiency or execution route.
 
 ## Y — proficiency held
 
@@ -30,7 +30,7 @@ Anchor the number to a stage, then adjust. Stages follow the Dreyfus skill model
 | Proficient | Reads the situation immediately, deliberates the response | 0.70 |
 | Expert | Acts fluidly, adapts mid-course, catches subtle errors in others' work | 0.90 |
 
-Stage is per task, never per person. A proficient engineer facing an unfamiliar domain is a novice at that task, and the grid should say so.
+Score the user for this task. An agent's successful delivery is evidence about execution, not about the user's ability to judge it.
 
 Evidence that fixes a score: a delivery shipped unaided, a review this person caught something in, a prediction of a failure mode made before it happened, an explanation of the generalizing rule rather than the sequence of steps.
 
@@ -42,16 +42,16 @@ The grid has no motivation axis, which is deliberate — but motivation decides 
 
 | Detail | Proficiency | Will | Route |
 | --- | --- | --- | --- |
-| High | Low | High | Learning bet. Assign a reviewer and a date for the first unaided run. |
-| High | Low | Low | Delegating with support. Growth does not happen on work nobody wants. |
-| Low | High | Low | Teaching, urgently. Handing it over is the fastest way to recover the motivation. |
-| Low | High | High | Teaching, and check whether it is really low detail — enjoyment often disguises hoarding. |
+| High | Low | High | Have the agent demonstrate a failure mode, then let the user judge a new case with a reviewer. |
+| High | Low | Low | Arrange independent review of the agent's work instead of assigning a learning exercise. |
+| Low | High | Low | Give the agent one example and review exceptions only. |
+| Low | High | High | Have the agent turn the user's rule into checks and review their coverage together. |
 
 This mirrors the skill/will matrix (Landsberg): direct, guide, excite, delegate. The difference is that this grid runs on detail rather than will, so will comes back as the tiebreaker instead of an axis.
 
 ## Delegation levels
 
-Delegating is not binary. When a task lands in the Delegating box, pick a level and say it out loud. Levels follow Management 3.0 delegation poker.
+Name the decision and its level. These levels describe who decides, independently of where the work runs. In these Management 3.0 delegation poker levels, "I" is the user and "they" is the coding agent.
 
 1. **Tell** — I decide and announce.
 2. **Sell** — I decide and explain why.
@@ -61,11 +61,7 @@ Delegating is not binary. When a task lands in the Delegating box, pick a level 
 6. **Inquire** — they decide, then tell me.
 7. **Delegate** — they decide; I do not need to know.
 
-Delegate as far as the evidence supports and one level further than feels comfortable, then raise the level as results come in. A task stuck at level 2 for months is not delegated; it is supervised.
-
-## When leading someone else
-
-Run the grid once per person, not once per task. Then match the support to the box: heavy direction in Learning, a light hand in Owning, structured handover in Teaching, explicit authority in Delegating. This is situational leadership applied to a concrete task rather than to a person in general — Hersey and Blanchard's central claim is that readiness is task-specific, and the same holds here.
+Recommend only the discretion supported by verified results and the user's authorization. Even at level 7, the agent reports the task outcome; it can omit routine decision details. Escalate decisions outside the agreed scope.
 
 ## Sources
 
