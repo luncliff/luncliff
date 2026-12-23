@@ -1,0 +1,17 @@
+{
+  "name": "luncliff-workspace",
+  "owner": {
+    "name": "luncliff"
+  },
+  "metadata": {
+    "description": "luncliff's GitHub Workspace"
+  },
+  "plugins": [
+    {
+      "name": "luncliff-workspace",
+      "description": "Workspace-specific agents and skills",
+      "version": "0.2651.0",
+      "source": "."
+    }
+  ]
+}

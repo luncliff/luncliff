@@ -1,0 +1,9 @@
+{
+  "name": "luncliff-workspace",
+  "description": "Workspace-specific agents and skills",
+  "version": "0.2651.0",
+  "agents": ".github/agents",
+  "skills": [
+    ".github/skills"
+  ]
+}

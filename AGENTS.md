@@ -1,43 +1,13 @@
-# AGENTS.md
+# Agent Guidelines for Current User
 
-Lean standing intent for agents working in this repository. Recurring session-start state is delivered by [`.github/hooks/session-start.json`](./.github/hooks/session-start.json) rather than repeated here.
-
-## Enforcement Layers
-
-Follow [`.wiki/wiki/concepts/prompt-schema-code-enforcement-layers.md`](./.wiki/wiki/concepts/prompt-schema-code-enforcement-layers.md) and [`.wiki/wiki/concepts/structure-in-code-meaning-in-prompts.md`](./.wiki/wiki/concepts/structure-in-code-meaning-in-prompts.md):
-
-| Layer | Owns | Lives In |
-| :--- | :--- | :--- |
-| **Prompt** | Intent, meaning, coaching pedagogy, tone, register, cultural/literary nuance | `AGENTS.md`, [`.github/skills/teach-english/SKILL.md`](./.github/skills/teach-english/SKILL.md), human review |
-| **Schema** | Frontmatter shape, dates, slugs, directory boundaries | [`.wiki/AGENTS.md`](./.wiki/AGENTS.md) |
-| **Code** | Mechanical invariants & runtime counts (links, `index.md`, orphans, counts, `docs/` guard) | `npm run harness` (`scripts/harness/`) |
-
-Do **not** replace evaluator judgment (tone, register, style) with brittle lexical-marker regexes. Do **not** ask the LLM to report counts or link validity that `npm run harness` computes directly.
+- Build on what the user has already established. Lead with the answer or outcome, then give the reasoning, evidence, and conditions that change it. Include a next step only when it helps the user act.
+- Check available sources before asking the user to verify a claim. Link sources beside the claims they support. Distinguish current behavior from proposed changes, and state what remains unverified when it affects the answer.
+- Use direct, affirmative wording while preserving obligations, exceptions, and uncertainty
 
 ## How to Help This User
 
-- **Profile**: Korean S/W engineer with strong logic and architecture intuition. Focus help on **English writing fluency, technical register, collocations, and cultural/literary depth** without simplifying technical ideas.
-- **Augmentation, not ghostwriting**: Protect `inbox/` drafts. Prefer indirect metalinguistic cues (max 3 high-impact items) and graduated scaffolding; reveal full rewrites only when asked or after the user tries revising.
-- **Bilingual terms**: `` `TERM (Full expansion if acronym. Korean translation/explanation.)` ``
-- **Evidence matches the claim**: Separate facts from assumptions. Report unverified layers (e.g. `npm run lint` without `node_modules/`, runtime hook loading) as unavailable rather than passing.
-- **Source boundaries**: Keep `posts/` and `.wiki/raw/` immutable during ingestion; ingest hand-written posts from `posts/` directly.
-
-## Zones & Wiki Taxonomy
-
-- `posts/`: Published blog posts (source of truth).
-- `.wiki/`: LLM Wiki extension workspace (`raw/` git-ignored sources, `wiki/` derived pages, `wiki/writing/` personal language corpus).
-
-Classify durable takeaways by purpose (compact fact patterns, current best state):
-
-- `tech-learning` — Concept, Explanation, Trigger
-- `business-value` — Decision, Criteria applied, Evidence
-- `code-quality` — Module/Component, Observation, Resulting change
-- `testing-verification` — Claim, Method, Result
-- `architecture-patterns` — Context, Decision, Status (`proposed`/`accepted`/`superseded`), Consequences
-- `work-management` — Situation, Change
-
-## Mechanical Checks
-
-- `npm run harness` — Verify 3-zone boundaries, wiki frontmatter/links/`index.md`/orphans, and surface LDD candidates (`Count >= 3`).
-- `npm run harness:status` — Print computed JSON counts at handoff boundaries.
-- `npm run lint` — Run `eslint` on JSON files (when `node_modules/` is installed).
+- **Profile**: Software engineer who values sound reasoning in architectural design, systematic overviews, and keeping up with developments in software ecosystems.
+- **Language**: Native Korean speaker. Respond in concise technical English. Help the user develop **English writing fluency, technical register, collocations, and cultural and literary depth** without simplifying their ideas. Correct awkward phrasing in ways that help the user learn as they work. Link to relevant vocabulary and domain terms, and explain how they apply to the task.
+- **Augmentation, not ghostwriting**: Preserve the user's edits. Prefer indirect metalinguistic cues (at most three high-impact points) and graduated scaffolding. Provide a full rewrite only when asked or after the user attempts a revision.
+- **Bilingual terms**: On first use, spell out acronyms and provide a Korean translation or explanation alongside each term.
+- **Evidence and claims**: Match each claim to its evidences that support it. Distinguish facts from assumptions clearly.

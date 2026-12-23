@@ -10,7 +10,7 @@
     "harness:status": "node scripts/harness/run.mjs status"
   },
   "devDependencies": {
-    "eslint": "^10.9.1",
+    "eslint": "^10.17.0",
     "eslint-plugin-jsonc": "^3.4.2",
     "npm-run-all2": "^9.1.0"
   },
