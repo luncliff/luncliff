@@ -24,7 +24,6 @@ Do **not** replace evaluator judgment (tone, register, style) with brittle lexic
 
 ## Zones & Wiki Taxonomy
 
-- `inbox/`: Zero-friction drafts (excluded from `markdownlint-cli2`).
 - `posts/`: Published blog posts (source of truth).
 - `.wiki/`: LLM Wiki extension workspace (`raw/` git-ignored sources, `wiki/` derived pages, `wiki/writing/` personal language corpus).
 
@@ -41,4 +40,4 @@ Classify durable takeaways by purpose (compact fact patterns, current best state
 
 - `npm run harness` — Verify 3-zone boundaries, wiki frontmatter/links/`index.md`/orphans, and surface LDD candidates (`Count >= 3`).
 - `npm run harness:status` — Print computed JSON counts at handoff boundaries.
-- `npm run lint` — Run `markdownlint-cli2` and `eslint` (when `node_modules/` is installed).
+- `npm run lint` — Run `eslint` on JSON files (when `node_modules/` is installed).

@@ -37,7 +37,7 @@ Install the dependencies in [package.json](./package.json)
 npm install
 ```
 
-Then run the lint command.
+Then run the JSON lint command.
 
 ```powershell
 npm run lint

@@ -1,6 +1,5 @@
 {
     "recommendations": [
-        "davidanson.vscode-markdownlint",
         "elijah-potter.harper",
         "ltex-plus.vscode-ltex-plus",
         "streetsidesoftware.code-spell-checker",

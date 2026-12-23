@@ -27,20 +27,9 @@
             "problemMatcher": []
         },
         {
-            "label": "Harness: Lint All Docs & JSON",
+            "label": "Harness: Lint JSON",
             "type": "shell",
             "command": "npm run lint",
-            "group": "test",
-            "presentation": {
-                "reveal": "always",
-                "panel": "shared"
-            },
-            "problemMatcher": []
-        },
-        {
-            "label": "Harness: Lint Markdown Only",
-            "type": "shell",
-            "command": "npm run lint:markdown",
             "group": "test",
             "presentation": {
                 "reveal": "always",
