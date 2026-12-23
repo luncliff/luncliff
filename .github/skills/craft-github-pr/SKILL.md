@@ -1,9 +1,9 @@
 ---
-name: create-github-pr
-description: Push the current Git branch and open a Korean-language draft GitHub pull request, including confirmed Jira, Confluence, and prior GitHub work links. Use when a user asks to publish the current branch as a draft PR.
+name: craft-github-pr
+description: Craft and publish the current Git branch as a Korean-language draft GitHub pull request, including confirmed Jira, Confluence, and prior GitHub work links. Use when the user asks to publish the current branch as a draft PR.
 ---
 
-# Create GitHub PR
+# Craft GitHub PR
 
 Create a draft PR from the current worktree's checked-out branch. Use the GitHub CLI for GitHub operations and the available Jira/Confluence MCP tools for Atlassian links.
 

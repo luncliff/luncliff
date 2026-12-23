@@ -1,10 +1,10 @@
 ---
-name: self-review-document
+name: review-document
 description: 'Use to review existing or newly written technical documents before handoff. Review the full text, resolve questions from primary sources, repair passages in place and verify the saved result.'
 argument-hint: 'Document path; defaults to the document just written or updated'
 ---
 
-# Self-Review Document
+# Review Document
 
 Review the entire document unless the user selects a narrower passage. Write in direct, affirmative prose. Give the reader the answer, the evidence for it and the conditions that change it. Keep the reviewer's classifications and reasoning about coverage out of the prose. Edit in place and verify the saved result. For an explicitly read-only review, give exact replacements with supporting evidence and leave the file untouched.
 

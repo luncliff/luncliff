@@ -1,9 +1,9 @@
 ---
-name: need-uml-diagrams
-description: "Author and verify Mermaid diagrams for technical explanations in responses and Markdown. Use for UML, requirements, system architecture, service interactions, lifecycle, data models, or requested Mermaid views. Select the notation for the relationship and the target renderer."
+name: craft-uml-diagrams
+description: "Craft and verify Mermaid diagrams for technical explanations in responses and Markdown. Use for UML, requirements, system architecture, service interactions, lifecycles, data models, or requested Mermaid views. Select the notation for the relationship and the target renderer."
 ---
 
-# Need UML Diagrams
+# Craft UML Diagrams
 
 Use Mermaid to make a technical claim visible. Keep the user's section order, requested notation, level of detail, and terms.
 

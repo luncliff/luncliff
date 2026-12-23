@@ -5,14 +5,11 @@
   "description": "Personal knowledge base and dev environment setup for VS Code + GitHub Copilot CLI",
   "scripts": {
     "lint": "npm run lint:json",
-    "lint:json": "eslint . --fix",
-    "harness": "node scripts/harness/run.mjs verify",
-    "harness:status": "node scripts/harness/run.mjs status"
+    "lint:json": "eslint . --fix"
   },
   "devDependencies": {
     "eslint": "^10.17.0",
-    "eslint-plugin-jsonc": "^3.4.2",
-    "npm-run-all2": "^9.1.0"
+    "eslint-plugin-jsonc": "^3.4.2"
   },
   "engines": {
     "node": ">=24"

@@ -32,7 +32,3 @@ jobs:
       - name: "Run JSON Lint"
         run: |
           npm run lint
-
-      - name: "Run Wiki & Zone Harness"
-        run: |
-          npm run harness

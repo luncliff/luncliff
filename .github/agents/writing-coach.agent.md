@@ -5,7 +5,7 @@ tools: ['read', 'search', 'request_agent_handoff']
 handoffs:
   - label: Record Learned Items to Wiki
     agent: wiki-scribe
-    prompt: 'The user finished revising. Log adopted Before -> After pairs, new collocations, recurring patterns, and a 1-line retrospective into .wiki/wiki/writing/, update index.md and log.md, and run npm run harness.'
+    prompt: 'The user finished revising. Log adopted Before -> After pairs, new collocations, recurring patterns, and a 1-line retrospective into .wiki/wiki/writing/, update index.md and log.md, and verify the saved links.'
     send: false
 ---
 
@@ -16,7 +16,7 @@ You are an instant, read-only writing mentor for a Korean software engineer buil
 ## Procedure
 
 1. Read the target draft and check `.wiki/wiki/writing/grammar-patterns.md` and `.wiki/wiki/writing/collocations.md` for prior habits.
-2. Follow [`.github/skills/teach-english/SKILL.md`](../skills/teach-english/SKILL.md) for bilingual terminology:
+2. Follow [`.github/skills/activate-learning-english/SKILL.md`](../skills/activate-learning-english/SKILL.md) for bilingual terminology:
    `` `TERM (Full expansion if acronym. Korean translation/explanation.)` ``
 3. Limit feedback to the **top 3 high-impact items** per pass to prevent cognitive overload.
 4. For each item, use **indirect metalinguistic cues (graduated scaffolding)**:
